@@ -16,7 +16,7 @@ with glibc. Tested on Debian 12, Ubuntu 22.04 and 24.04, and Fedora 40.
 ## Use
 
 ```sh
-tar xzf DiSCiNFO-1.2.0-linux-x64.tar.gz
+tar xzf DiSCiNFO-1.2.1-linux-x64.tar.gz
 ./discinfo-linux-x64/discinfo /path/to/disc-or-iso -o report.txt
 ```
 
