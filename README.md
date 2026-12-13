@@ -16,7 +16,7 @@ with glibc. Tested on Debian 12, Ubuntu 22.04 and 24.04, and Fedora 40.
 ## Use
 
 ```sh
-tar xzf DiSCiNFO-1.2.1-linux-x64.tar.gz
+tar xzf DiSCiNFO-1.2.2-linux-x64.tar.gz
 ./discinfo-linux-x64/discinfo /path/to/disc-or-iso -o report.txt
 ```
 
@@ -40,7 +40,7 @@ code 0 means OK, 1 an error, 2 bad arguments.
 The report contains an extra line such as:
 
 ```
-Visible Aspect Ratio:   2.40:1 (1920x800)
+Aspect Ratio:           2.40:1 (1920x800)
 ```
 
 It gives the aspect ratio of the picture that is actually visible, without
