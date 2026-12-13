@@ -16,7 +16,7 @@ with glibc. Tested on Debian 12, Ubuntu 22.04 and 24.04, and Fedora 40.
 ## Use
 
 ```sh
-tar xzf DiSCiNFO-1.2.3-linux-x64.tar.gz
+tar xzf DiSCiNFO-1.2.4-linux-x64.tar.gz
 ./discinfo-linux-x64/discinfo /path/to/disc-or-iso -o report.txt
 ```
 
@@ -45,6 +45,14 @@ Aspect Ratio:           2.40:1 (1920x800)
 
 It gives the aspect ratio of the picture that is actually visible, without
 the black bars. It works for anamorphic DVDs too.
+
+The `Subtitle:` lines of the quick summary also show the caption count, including
+forced captions. Audio and subtitle streams without a language are listed as
+`Undetermined`:
+
+```
+Subtitle:       English / 23.03 kbps / 1066 Captions
+```
 
 Copy-protected discs must be decrypted first, as with BDInfo.
 
