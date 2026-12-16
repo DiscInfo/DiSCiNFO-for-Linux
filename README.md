@@ -16,7 +16,7 @@ with glibc. Tested on Debian 12, Ubuntu 22.04 and 24.04, and Fedora 40.
 ## Use
 
 ```sh
-tar xzf DiSCiNFO-1.2.4-linux-x64.tar.gz
+tar xzf DiSCiNFO-1.2.5-linux-x64.tar.gz
 ./discinfo-linux-x64/discinfo /path/to/disc-or-iso -o report.txt
 ```
 
@@ -44,7 +44,8 @@ Aspect Ratio:           2.40:1 (1920x800)
 ```
 
 It gives the aspect ratio of the picture that is actually visible, without
-the black bars. It works for anamorphic DVDs too.
+the black bars. It works for anamorphic DVDs too. The `Video:` line keeps the
+coded value (16:9 or 4:3), as in BDInfo.
 
 The `Subtitle:` lines of the quick summary also show the caption count, including
 forced captions. Audio and subtitle streams without a language are listed as
