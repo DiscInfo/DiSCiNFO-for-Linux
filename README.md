@@ -4,6 +4,14 @@ Command line version of [DiSCiNFO](https://github.com/DiscInfo/DiSCiNFO-for-Wind
 Blu-ray **and** DVD analysis in the style of BDInfo, with the measured
 **visible aspect ratio**. It writes the same reports as the Windows app.
 
+## Public test version
+
+[1.2.7-beta.1](https://github.com/DiscInfo/DiSCiNFO-for-Linux/releases/tag/v1.2.7-beta.1)
+integrates the DVD paired-edge detector and per-picture decoder quality checks.
+Extract it into a separate folder to compare with stable 1.2.6. Keep the included
+`ffmpeg` directory, which now also contains `frame_decode`.
+[Validation and limitations](https://github.com/DiscInfo/DiSCiNFO-for-Windows/blob/v1.2.7-beta.1/docs/1.2.7-beta.1.md).
+
 ## Download
 
 Get `DiSCiNFO-<version>-linux-x64.tar.gz` from the
@@ -12,7 +20,8 @@ Get `DiSCiNFO-<version>-linux-x64.tar.gz` from the
 Nothing else needs to be installed: `discinfo` is one self-contained file
 (.NET 10 included), and a static ffmpeg sits next to it. It runs on 64-bit Linux
 with glibc. Version 1.2.6 was tested on Debian 12 and Ubuntu 22.04/24.04.
-Fedora 40 was tested with 1.2.5 but has not been rechecked for 1.2.6.
+The 1.2.7-beta.1 package also passed a synthetic UDF DVD report check on those
+three distributions. Fedora 40 was tested with 1.2.5 but has not been rechecked.
 
 ## Use
 
@@ -55,7 +64,9 @@ It gives the aspect ratio of the picture that is actually visible, without
 the black bars. It works for anamorphic DVDs too. The `Video:` line keeps the
 coded value (16:9 or 4:3), as in BDInfo. A bounded second sampling pass checks weak
 agreement and possible format changes. The 704/720-column calculation is unchanged
-from 1.2.5; this release does not introduce a replacement edge detector.
+from 1.2.5. In 1.2.7-beta.1, DVDs use paired clear-edge votes over the full
+bounded sampling grid. Corrupt pictures are excluded and suspect field pictures
+request full decoding of the same region. Blu-ray keeps the existing detector.
 
 The `Subtitle:` lines of the quick summary also show the caption count, including
 forced captions. Audio and subtitle streams without a language are listed as
